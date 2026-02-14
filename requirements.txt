@@ -1,4 +1,5 @@
 requests
 python-dateutil
 icalendar
+typing_extensions
 python-dotenv
