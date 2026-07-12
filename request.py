@@ -6,8 +6,15 @@ class YamanashiEventRequest:
 
     def __init__(self, from_year, from_month, to_year, to_month):
         host = "https://api.event.yamanashi.dev"
-        path = f"/events/from/{from_year}/{from_month}/to/{to_year}/{to_month}"
-        self.url = host + path
+        path = (
+            f"/events/range/from/{from_year}/{from_month}/"
+            f"to/{to_year}/{to_month}"
+        )
+        query = (
+            "?fields=uid,title,event_url,started_at,ended_at,"
+            "updated_at,open_status,place,address"
+        )
+        self.url = host + path + query
 
     def get_events(self):
         params = {}
