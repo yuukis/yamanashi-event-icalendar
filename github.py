@@ -38,8 +38,9 @@ class GitHubUploader:
         elif response.status_code == 404:
             return None
         else:
-            error = "Failed to get " + file_path + ". Status code: " \
-                + response.status_code + ", Message: " + response.text
+            error = (f"Failed to get {file_path}. "
+                     f"Status code: {response.status_code}, "
+                     f"Message: {response.text}")
             raise Exception(error)
 
     def base64_encode(self, file_path):
