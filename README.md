@@ -51,6 +51,15 @@ https://calendar.yamanashi.dev/event.ics
 python main.py
 ```
 
+## Using it for another region
+
+Fork this repository and edit `config.py`: the API URL, the name and description of the calendar, and the committer name. To set up the API, see [its guide](https://github.com/yuukis/yamanashi-event-api/blob/main/docs/customize.ja.md) (Japanese).
+
+To update the calendar daily with GitHub Actions, you also need to:
+
+- Add the secret `GH_TOKEN` and the variables `GH_OWNER` and `GH_REPO` to the `production` environment
+- Change `url` in `.github/workflows/release.yml` to the URL of your calendar
+
 <!-- LICENSE -->
 ## License
 

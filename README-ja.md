@@ -49,6 +49,15 @@ https://calendar.yamanashi.dev/event.ics
 python main.py
 ```
 
+## ほかの地域で使う
+
+このリポジトリを fork して、`config.py` の API の URL、カレンダーの名前と説明、コミットに使う名前を書き換えます。API を用意する手順は、[yamanashi-event-api の「ほかの地域で使う」](https://github.com/yuukis/yamanashi-event-api/blob/main/docs/customize.ja.md) を参照してください。
+
+GitHub Actions で毎日更新する場合は、次の設定も必要です。
+
+- `production` 環境に、Secret の `GH_TOKEN` と、Variable の `GH_OWNER`・`GH_REPO` を登録します
+- `.github/workflows/release.yml` の `url` を、自分のカレンダーの URL に変えます
+
 <!-- LICENSE -->
 ## ライセンス
 

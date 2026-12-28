@@ -1,5 +1,6 @@
 from dateutil import parser
 from icalendar import Calendar, Event
+import config
 
 
 class ICalendarWriter:
@@ -19,7 +20,7 @@ class ICalendarWriter:
         cal = Calendar()
         cal.add("method", "PUBLISH")
         cal.add("version", "2.0")
-        cal.add("prodid", "-//yuukis//yamanashi-icalendar-updater//JP")
+        cal.add("prodid", config.CALENDAR_PRODID)
         if self.name is not None:
             cal.add("x-wr-calname", self.name)
         if self.description is not None:
