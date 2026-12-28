@@ -1,11 +1,12 @@
 import requests
+import config
 from models import Event
 
 
 class YamanashiEventRequest:
 
     def __init__(self, from_year, from_month, to_year, to_month):
-        host = "https://api.event.yamanashi.dev"
+        host = config.API_ORIGIN
         path = (
             f"/events/range/from/{from_year}/{from_month}/"
             f"to/{to_year}/{to_month}"

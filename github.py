@@ -1,6 +1,7 @@
 import os
 import requests
 import base64
+import config
 
 
 class GitHubUploader:
@@ -56,8 +57,8 @@ class GitHubUploader:
         data = {
             "message": f"upload {file_path} via API",
             "committer": {
-                "name": "yamanashi-icalendar-updater",
-                "email": "yamanashi-icalendar-updater@yuukis.github.io"
+                "name": config.COMMITTER_NAME,
+                "email": config.COMMITTER_EMAIL
             },
             "content": content,
             "branch": branch
@@ -78,8 +79,8 @@ class GitHubUploader:
         data = {
             "message": f"upload {file_path} via API",
             "committer": {
-                "name": "yamanashi-icalendar-updater",
-                "email": "yamanashi-icalendar-updater@yuukis.github.io"
+                "name": config.COMMITTER_NAME,
+                "email": config.COMMITTER_EMAIL
             },
             "content": content,
             "sha": sha,

@@ -1,6 +1,7 @@
 import os
 import datetime
 from dotenv import load_dotenv
+import config
 from request import YamanashiEventRequest
 from ical import ICalendarWriter
 from github import GitHubUploader
@@ -17,12 +18,10 @@ def main(ics_file="event.ics"):
     events = YamanashiEventRequest(from_year, from_month, to_year,
                                    to_month).get_events()
 
-    calendar_name = "IT勉強会 - 山梨県"
-    calendar_description = "山梨県で開催されるIT勉強会イベントカレンダー"
     ICalendarWriter(
         events,
-        name=calendar_name,
-        description=calendar_description
+        name=config.CALENDAR_NAME,
+        description=config.CALENDAR_DESCRIPTION
     ).write(ics_file)
 
     GitHubUploader(
